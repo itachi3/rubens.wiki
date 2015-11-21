@@ -2,7 +2,7 @@ Welcome to the rubens Api !
 Rubens is a standalone image processing service. Which uploads, process and retrieves images. 
 
 #Upload
-Currently rubens provides upload service for images and converts it into dimensions as per config (ref config.json). 
+Rubens provides upload service for images and converts it into dimensions as per config (ref config.json). 
 
 ###Request 
 Method : POST
@@ -46,7 +46,7 @@ URI : 1/imageUrls?key={imageKey}
 ```
 
 #Delete
-Given a imageKey deletes all the corresponding objects in s3.
+Given an imageKey deletes all the corresponding objects in s3.
 
 ###Request 
 Method : DELETE
