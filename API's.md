@@ -13,7 +13,7 @@ Request body : image
 
 ###Response
 
-**400** (Invalid header passed), **411**, **415** 
+**411**, **415** 
 
 **201** 
 ```json
@@ -32,7 +32,7 @@ URI : 1/imageUrls?key={imageKey}
 
 ###Response
 
-**400** (Invalid header passed)
+**404** 
 
 **200** 
 ```json
@@ -55,6 +55,6 @@ URI : 1/image?key={imageKey}
 
 ###Response
 
-**400** (Invalid header passed), **404**
+**404**
 
 **200** Deleted
