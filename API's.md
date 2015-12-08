@@ -1,43 +1,56 @@
 Welcome to the rubens Api ! 
 Rubens is a standalone image processing service. Which uploads, process and retrieves images. 
 
+##Request Headers
+X-User-Agent : "agent-php" //Indicator of who is requesting for service
+
 #Upload
-Rubens provides upload service for images and converts it into dimensions as per config (ref config.json). 
+Currently rubens provides upload service for images and converts it into dimensions as per config bucket choosen 
 
 ###Request 
 Method : POST
 
-URI : 1/{imageKey}/image
+URI : v1.0/image
 
-Request body : image 
+Request body :  
 
+```json
+{
+  "filePath": "<path to file> eg: <agentId>/property",
+  "config": {
+    "bucket": "HD", 
+    "convertTo": "jpeg"
+  }
+}
+```
 ###Response
 
-**411**, **415** 
+**400** (Invalid header passed), **411**, **415** 
 
 **201** 
 ```json
 {
-"fileURL":"https://s3.amazonaws.com/url_path_to_image"
+  "imageURL": "https://s3.amazonaws.com/image.agentdesks.com/user/val/1449214747.jpeg",
+  "dynamicImageURL": "https://s3.amazonaws.com/image.agentdesks.com/user/val/1449214747_{width}x{height}.jpeg"
 }
 ```
 
 #Download
-Takes in imageKey (mandatory) returns all the image location uploaded for it
+Takes in userId (mandatory) and propertyId(optional) params and returns all the image location uploaded for it
 
 ###Request 
 Method : GET
 
-URI : 1/imageUrls?key={imageKey}
+URI : v1.0/imageUrls?key={file-path}
 
 ###Response
 
-**404** 
+**400** (Invalid header passed)
 
 **200** 
 ```json
 {
-"fileURL":[
+"dynamicImageUrl":[
    "https://s3.amazonaws.com/url_path_to_image1",
    "https://s3.amazonaws.com/url_path_to_image2",
    "etc"
@@ -46,15 +59,15 @@ URI : 1/imageUrls?key={imageKey}
 ```
 
 #Delete
-Given an imageKey deletes all the corresponding objects in s3.
+Given an object link or prefix deletes the all the corresponding objects in s3.
 
 ###Request 
 Method : DELETE
 
-URI : 1/image?key={imageKey}
+URI : v1.0/image?key={filename} or v1.0/image?pathKey={prefix_path}
 
 ###Response
 
-**404**
+**400** (Invalid header passed), **404**
 
 **200** Deleted
